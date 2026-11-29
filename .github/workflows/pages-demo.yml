@@ -23,6 +23,7 @@ jobs:
       - run: node tests/regression.mjs
       - run: node tests/cloud-regression.mjs
       - run: node tests/institution-regression.mjs
+      - run: node tests/encounter-regression.mjs
       - name: Package only public demo assets
         run: |
           mkdir -p site/assets

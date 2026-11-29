@@ -22,6 +22,7 @@ jobs:
       - run: node --check assets/app.js
       - run: node tests/regression.mjs
       - run: node tests/cloud-regression.mjs
+      - run: node tests/institution-regression.mjs
       - name: Package only public demo assets
         run: |
           mkdir -p site/assets

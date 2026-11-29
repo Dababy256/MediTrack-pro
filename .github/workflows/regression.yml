@@ -19,3 +19,4 @@ jobs:
       - run: node tests/cloud-regression.mjs
       - run: node tests/institution-regression.mjs
       - run: node tests/encounter-regression.mjs
+      - run: node tests/laboratory-regression.mjs

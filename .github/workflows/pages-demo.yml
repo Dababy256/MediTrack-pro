@@ -31,6 +31,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+          name: github-pages
+          retention-days: 7
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -44,4 +46,6 @@ jobs:
       - name: Deploy tested demo
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
 # Trigger deployment after Pages source activation.

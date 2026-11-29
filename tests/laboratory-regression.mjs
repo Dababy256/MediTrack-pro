@@ -1,0 +1,7 @@
+import {readFileSync} from 'node:fs';
+const source=readFileSync(new URL('../assets/app.js',import.meta.url),'utf8');
+const body="return (async()=>{let results=[];async function check(name,f){try{if(!await f())throw Error('Assertion failed');results.push({name,pass:true})}catch(e){results.push({name,pass:false,error:String(e)})}}let calls=[];cloudRequest=async(...a)=>{calls.push(a);return []};cloudSession={user:{id:'u1'},access_token:'mock',expires_at:Math.floor(Date.now()/1000)+3600};signed=true;institutionMode=true;institutionSelected={institution_id:'i1',role:'laboratory',mt_institutions:{id:'i1',name:'Clinic'}};await check('Laboratory permissions',()=>sharedLabRelease()&&!sharedLabRequest()&&sharedLabRequest({role:'doctor'})&&!sharedLabRelease({role:'doctor'})&&!sharedLabRead({role:'finance'}));await check('Institution-scoped request list',async()=>{await sharedLabLoad();return calls[0][0].includes('institution_id=eq.i1')});await check('Laboratory state cleared on exit',()=>{labRows=[{id:'x'}];institutionClear();return !labRows.length});return results})();";
+const app={innerHTML:''},store={};
+const results=await new Function('document','localStorage','window','alert','confirm','structuredClone',source+'\n'+body)({querySelector:x=>x==='#app'?app:{}},{getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v},{innerWidth:1200},()=>{},()=>true,structuredClone);
+for(const r of results)console.log((r.pass?'PASS':'FAIL')+' '+r.name);
+if(results.some(r=>!r.pass))process.exitCode=1;
